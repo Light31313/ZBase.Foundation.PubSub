@@ -89,7 +89,7 @@ namespace ZBase.Foundation.PubSub.Samples
             {
                 pub.Scope(new UnityObjectScope(this))
                    .Publish(new FooMessage { 
-                    value = $"[{nameof(SpecificScopeUsage)}] InstanceId = {this.GetInstanceID()}" 
+                    value = $"[{nameof(SpecificScopeUsage)}] InstanceId = {this.GetEntityId()}" 
                 });
                 return;
             }
@@ -98,7 +98,7 @@ namespace ZBase.Foundation.PubSub.Samples
             {
                 pub.UnityScope(this.gameObject)
                    .Publish(new FooMessage {
-                    value = $"[{nameof(GameObject)}] InstanceId = {this.gameObject.GetInstanceID()}" 
+                    value = $"[{nameof(GameObject)}] InstanceId = {this.gameObject.GetEntityId()}" 
                 });
                 return;
             }

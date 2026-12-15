@@ -1,4 +1,5 @@
 ﻿using System;
+using UnityEngine;
 
 namespace ZBase.Foundation.PubSub.Samples
 {
@@ -36,11 +37,11 @@ namespace ZBase.Foundation.PubSub.Samples
 
     public readonly struct UnityObjectScope : IEquatable<UnityObjectScope>
     {
-        public readonly int InstanceId;
+        public readonly EntityId InstanceId;
 
         public UnityObjectScope(UnityEngine.Object obj)
         {
-            InstanceId = obj == false ? 0 : obj.GetInstanceID();
+            InstanceId = obj == false ? default : obj.GetEntityId();
         }
 
         public override bool Equals(object obj)

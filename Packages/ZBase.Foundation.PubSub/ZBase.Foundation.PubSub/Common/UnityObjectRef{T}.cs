@@ -8,19 +8,20 @@ using System;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
+using UnityEngine;
 
 namespace ZBase.Foundation.PubSub
 {
     public readonly struct UnityObjectRef<T> : IEquatable<UnityObjectRef<T>>
         where T : UnityEngine.Object
     {
-        private readonly int _instanceId;
+        private readonly EntityId _instanceId;
         private readonly byte _created;
 
         public UnityObjectRef([NotNull] UnityEngine.Object obj)
         {
             if (obj == false) throw new ArgumentNullException(nameof(obj));
-            _instanceId = obj.GetInstanceID();
+            _instanceId = obj.GetEntityId();
             _created = byte.MaxValue;
         }
 
@@ -30,7 +31,7 @@ namespace ZBase.Foundation.PubSub
             get => _created != 0;
         }
 
-        public int InstanceId
+        public EntityId InstanceId
         {
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get => _instanceId;
@@ -39,7 +40,7 @@ namespace ZBase.Foundation.PubSub
         public T ToObject()
         {
             ThrowIfNotCreated(IsCreated);
-            return UnityEngine.Resources.InstanceIDToObject(_instanceId) as T;
+            return UnityEngine.Resources.EntityIdToObject(_instanceId) as T;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
